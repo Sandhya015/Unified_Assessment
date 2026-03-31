@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EV Analytics — Washington</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="top-inner">
+        <div class="brand">EV <span>Analytics</span> · WA registrations</div>
+        <a class="api" href="/docs" target="_blank" rel="noopener">OpenAPI docs ↗</a>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card" id="summary-section">
+        <h2>Dataset summary</h2>
+        <p class="muted">Loaded from your FastAPI backend — same data as <code>GET /api/v1/vehicles/summary</code></p>
+        <div class="stats" id="summary-stats"></div>
+        <div class="grid-2">
+          <div>
+            <h3>BEV vs PHEV</h3>
+            <div class="chart-box"><canvas id="chart-type"></canvas></div>
+          </div>
+          <div>
+            <h3>Top makes</h3>
+            <div class="chart-box"><canvas id="chart-makes"></canvas></div>
+          </div>
+        </div>
+        <div id="summary-status" class="status"></div>
+      </section>
+
+      <section class="card">
+        <h2>Vehicles by county</h2>
+        <p class="muted"><code>GET /api/v1/vehicles/county/{name}</code></p>
+        <div class="row">
+          <label>County <input type="text" id="county-name" placeholder="e.g. King" value="King" /></label>
+          <label>Model year (optional) <input type="number" id="county-year" placeholder="2021" /></label>
+          <label>Page <input type="number" id="county-page" value="1" min="1" /></label>
+          <label>Per page <input type="number" id="county-size" value="20" min="1" max="200" /></label>
+          <label>Sort by
+            <select id="county-sort">
+              <option value="model_year">model_year</option>
+              <option value="make">make</option>
+              <option value="model">model</option>
+            </select>
+          </label>
+          <button type="button" id="btn-county">Fetch</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead id="county-head"></thead>
+            <tbody id="county-body"></tbody>
+          </table>
+        </div>
+        <div class="pagination muted" id="county-meta"></div>
+        <div id="county-status" class="status"></div>
+      </section>
+
+      <section class="card">
+        <h2>Models by make</h2>
+        <p class="muted"><code>GET /api/v1/vehicles/make/{make}/models</code></p>
+        <div class="row">
+          <label>Make <input type="text" id="make-name" placeholder="TESLA" value="TESLA" /></label>
+          <button type="button" id="btn-make">Fetch</button>
+        </div>
+        <p class="muted" id="make-popular"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Model</th><th>Count</th><th>Avg range (mi)</th></tr>
+            </thead>
+            <tbody id="make-body"></tbody>
+          </table>
+        </div>
+        <div id="make-status" class="status"></div>
+      </section>
+
+      <section class="card">
+        <h2>Custom analyze</h2>
+        <p class="muted"><code>POST /api/v1/vehicles/analyze</code></p>
+        <textarea id="analyze-json" spellcheck="false">
+{
+  "filters": {
+    "makes": ["TESLA", "CHEVROLET"],
+    "model_years": { "start": 2020, "end": 2024 },
+    "min_electric_range": 100
+  },
+  "group_by": "county"
+}</textarea>
+        <div class="row">
+          <button type="button" id="btn-analyze">Run analyze</button>
+          <button type="button" class="secondary" id="btn-analyze-reset">Reset example</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Group</th>
+                <th>Count</th>
+                <th>Avg range</th>
+                <th>Most common (make / model)</th>
+                <th>Top count</th>
+              </tr>
+            </thead>
+            <tbody id="analyze-body"></tbody>
+          </table>
+        </div>
+        <div id="analyze-status" class="status"></div>
+      </section>
+
+      <section class="card">
+        <h2>Trends by model year</h2>
+        <p class="muted"><code>GET /api/v1/vehicles/trends</code></p>
+        <button type="button" id="btn-trends">Load trends</button>
+        <div class="grid-2">
+          <div>
+            <h3>Vehicles per year</h3>
+            <div class="chart-box tall"><canvas id="chart-trends-count"></canvas></div>
+          </div>
+          <div>
+            <h3>Avg electric range</h3>
+            <div class="chart-box tall"><canvas id="chart-trends-range"></canvas></div>
+          </div>
+        </div>
+        <div id="trends-status" class="status"></div>
+      </section>
+    </main>
+  </body>
+</html>
