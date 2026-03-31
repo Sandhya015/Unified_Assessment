@@ -89,4 +89,9 @@ See `.env.example` for `MONGODB_URI`, `MONGODB_DB_NAME`, `EV_DATA_PATH`.
 
 - Grant repo access to **gmjacob** (per assignment).
 - Email the assignment contact with the GitHub/GitLab link.
-# Unified_Assessment
+<img width="1920" height="926" alt="Screenshot from 2026-03-31 13-07-36" src="https://github.com/user-attachments/assets/c9ac846a-bf25-4f05-9f53-1995900ddd69" />
+<img width="1920" height="926" alt="Screenshot from 2026-03-31 13-07-08" src="https://github.com/user-attachments/assets/068da67b-cd35-4a57-97ef-3de32dc6a4cb" />
+<img width="1920" height="926" alt="Screenshot from 2026-03-31 13-06-11" src="https://github.com/user-attachments/assets/f6853eab-6a0a-45e9-ae2e-d549d0106def" />
+<img width="1494" height="563" alt="Screenshot from 2026-03-31 13-04-35" src="https://github.com/user-attachments/assets/53243071-0145-4dbe-a7a5-bafded842d7f" />
+<img width="1494" height="563" alt="Screenshot from 2026-03-31 13-04-35-1" src="https://github.com/user-attachments/assets/5d6479e4-81c4-4c9d-a3eb-68226b87aa25" />
+
